@@ -303,3 +303,28 @@
  .cart-summary .hero-actions>*{width:100%;box-sizing:border-box;text-align:center}
  .checkout-editorial .checkout-container{padding:20px 16px}
 }
+
+
+/* EMPTY COLLECTION CARD — balanced content and aligned WhatsApp action */
+.product-showcase #product-list>.empty-collection-card{
+ display:grid;
+ grid-template-columns:58px minmax(0,1fr) auto;
+ grid-template-rows:auto auto;
+ grid-template-areas:"icon title action" "icon copy action";
+ align-items:center;
+ gap:8px 18px;
+ padding:24px 0;
+ text-align:left;
+}
+.product-showcase #product-list>.empty-collection-card .home-icon{grid-area:icon}
+.product-showcase #product-list>.empty-collection-card h3{grid-area:title}
+.product-showcase #product-list>.empty-collection-card p{grid-area:copy}
+.product-showcase #product-list>.empty-collection-card a.btn{grid-area:action;white-space:nowrap}
+@media(max-width:760px){
+ .product-showcase #product-list>.empty-collection-card{
+  grid-template-columns:44px minmax(0,1fr);
+  grid-template-areas:"icon title" "icon copy" ". action";
+  gap:8px 12px;
+ }
+ .product-showcase #product-list>.empty-collection-card a.btn{justify-self:start;margin-top:8px}
+}
