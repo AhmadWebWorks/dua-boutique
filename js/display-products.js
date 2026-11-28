@@ -62,7 +62,7 @@ function displayProducts(category) {
                 : "Hello! I would like to ask about available cosmetics.";
 
         contact.href =
-            "https://wa.me/923294781014?text=" +
+            "https://wa.me/923704513823?text=" +
             encodeURIComponent(messageText);
 
         contact.target = "_blank";
