@@ -1,460 +1,385 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+    <meta name="description" content="Complete your Dua Boutique order with Cash on Delivery and confirm it through WhatsApp.">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#71364f">
     <title>Checkout | Dua Boutique</title>
     <link rel="stylesheet" href="css/style.css">
-
     <style>
         .checkout-container {
-            max-width: 600px;
+            max-width: 650px;
             margin: 25px auto;
-            padding: 25px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            padding: clamp(18px, 4vw, 30px);
         }
-
         .checkout-container label {
             display: block;
             margin: 18px 0 7px;
-            font-weight: bold;
+            color: var(--dua-plum-dark);
+            font-weight: 700;
         }
-
         .checkout-container input,
         .checkout-container textarea {
             display: block;
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
+            min-height: 46px;
+            padding: 12px 14px;
+            border: 1px solid var(--dua-line);
+            border-radius: 10px;
+            background: #fff;
+            color: inherit;
             box-sizing: border-box;
-            font-size: 16px;
+            font: inherit;
         }
-
         .checkout-container textarea {
-            min-height: 90px;
+            min-height: 96px;
             resize: vertical;
         }
-
+        .checkout-container input:focus,
+        .checkout-container textarea:focus {
+            border-color: var(--dua-plum);
+            outline: 3px solid rgba(113, 54, 79, .13);
+        }
         .payment-box,
         .order-summary {
-            margin-top: 25px;
-            padding: 15px;
-            background: #f7f7f7;
-            border-radius: 8px;
+            margin-top: 24px;
+            padding: 18px;
+            border: 1px solid var(--dua-line);
+            border-radius: 14px;
+            background: var(--dua-cream);
         }
-
+        .order-summary h3,
+        .payment-box h3 {
+            margin-top: 0;
+            color: var(--dua-plum-dark);
+        }
+        #checkout-items p {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            margin: 9px 0;
+        }
+        .checkout-total {
+            padding-top: 12px;
+            border-top: 1px solid var(--dua-line);
+        }
+        .checkout-notice {
+            margin: 14px 0 0;
+            color: var(--dua-muted);
+            font-size: .9rem;
+            line-height: 1.6;
+        }
+        .checkout-error {
+            color: #a32626;
+            font-weight: 600;
+        }
         .place-order {
-            display: block;
             width: 100%;
-            padding: 14px;
             margin-top: 20px;
-            border: none;
-            border-radius: 6px;
-            background: #222;
-            color: white;
-            font-size: 17px;
             cursor: pointer;
         }
-
         .place-order:disabled {
-            opacity: 0.5;
+            opacity: .55;
             cursor: not-allowed;
         }
     </style>
 </head>
-
 <body>
-
 <header>
     <h1>Dua Boutique & Beauty Parlour</h1>
     <p>Beauty, Elegance & Style</p>
 </header>
-
-<nav>
+<nav aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="boutique.html">Boutique</a>
     <a href="cosmetics.html">Cosmetics</a>
     <a href="cart.html">Cart 🛒</a>
+    <a href="contact.html">Contact</a>
 </nav>
-
 <main>
-
     <section class="hero">
+        <p class="eyebrow">ALMOST THERE</p>
         <h2>Checkout</h2>
-        <p>Complete your information to place your order.</p>
+        <p>Enter your delivery details to send your order through WhatsApp.</p>
     </section>
-
     <section class="checkout-container">
-
         <h2>Customer Information</h2>
-
         <form id="checkout-form">
-
             <label for="customer-name">Full Name</label>
-            <input type="text" id="customer-name"
-                placeholder="Enter your full name" required>
+            <input type="text" id="customer-name" name="name" autocomplete="name"
+                placeholder="Enter your full name" maxlength="80" required>
 
-            <label for="customer-phone">Phone Number</label>
-            <input type="tel" id="customer-phone"
-                placeholder="03XXXXXXXXX"
-                pattern="03[0-9]{9}"
-                title="Enter a valid Pakistani mobile number"
+            <label for="customer-phone">Pakistani Mobile Number</label>
+            <input type="tel" id="customer-phone" name="tel" autocomplete="tel"
+                inputmode="numeric" placeholder="03XXXXXXXXX"
+                pattern="03[0-9]{9}" maxlength="11"
+                title="Enter an 11-digit Pakistani mobile number starting with 03"
                 required>
 
             <label for="customer-city">City</label>
-            <input type="text" id="customer-city"
-                placeholder="Enter your city" required>
+            <input type="text" id="customer-city" name="city" autocomplete="address-level2"
+                placeholder="Enter your city" maxlength="80" required>
 
             <label for="customer-address">Complete Delivery Address</label>
-            <textarea id="customer-address"
-                placeholder="House number, street, area..."
-                required></textarea>
+            <textarea id="customer-address" name="address" autocomplete="street-address"
+                placeholder="House number, street, area..." maxlength="500" required></textarea>
 
             <label for="customer-notes">Order Notes (Optional)</label>
-            <textarea id="customer-notes"
-                placeholder="Any special instructions?"></textarea>
+            <textarea id="customer-notes" name="notes"
+                placeholder="Any special instructions?" maxlength="500"></textarea>
 
             <div class="payment-box">
                 <h3>Payment Method</h3>
-                <p>Cash on Delivery (COD)</p>
-                <p>Pay when your order arrives.</p>
+                <p><strong>Cash on Delivery (COD)</strong></p>
+                <p>Pay when your order arrives. Order details will be confirmed with the shop through WhatsApp.</p>
             </div>
 
-            <div class="order-summary">
+            <div class="order-summary" aria-live="polite">
                 <h3>Order Summary</h3>
-
-                <div id="checkout-items">
-                    Loading cart...
-                </div>
-
-                <p>Total Items:
-                    <strong id="checkout-count">0</strong>
-                </p>
-
-                <h3>
-                    Total Amount: Rs.
-                    <span id="checkout-total">0</span>
-                </h3>
+                <div id="checkout-items"><p>Loading your cart…</p></div>
+                <p>Total Items: <strong id="checkout-count">0</strong></p>
+                <h3 class="checkout-total">Total Amount: Rs. <span id="checkout-total">0</span></h3>
             </div>
 
-            <button type="submit" class="place-order">
+            <p id="checkout-message" class="checkout-notice" role="status">
+                Your cart will remain saved until the shop confirms your order.
+            </p>
+            <button type="submit" class="btn place-order" id="place-order">
                 Place Order via WhatsApp
             </button>
-
+            <p class="checkout-notice">When you continue, the customer and delivery details above will be shared with Dua Boutique through WhatsApp.</p>
         </form>
-
     </section>
-
 </main>
-
 <footer>
     <p>© 2026 Dua Boutique and Beauty Parlour Mailsi</p>
-
     <p class="developer-credit">
         Website Designed & Developed by
         <strong>Ahmad WebWorks</strong>
         <span>Web Developer | Creative Web Solutions</span>
     </p>
 </footer>
-
 <script>
-
-
-// WHATSAPP ORDER SYSTEM
+"use strict";
 
 const CART_KEY = "duaBoutiqueCart";
 const WHATSAPP_NUMBER = "923704513823";
-
-// TEMPORARY PERSISTENT ORDER LOCK
 const ORDER_LOCK_KEY = "duaOrderSubmitting";
 const ORDER_LOCK_DURATION = 2 * 60 * 1000;
 
+const checkoutForm = document.getElementById("checkout-form");
+const itemsContainer = document.getElementById("checkout-items");
+const countElement = document.getElementById("checkout-count");
+const totalElement = document.getElementById("checkout-total");
+const orderButton = document.getElementById("place-order");
+const statusMessage = document.getElementById("checkout-message");
+
 let orderSubmitting = false;
 let unlockTimer = null;
+let checkoutTotal = 0;
+let checkoutCount = 0;
 
-// Get cart safely
-function getCart() {
+function getValidCart() {
     try {
-        const cart = JSON.parse(localStorage.getItem(CART_KEY));
-        return Array.isArray(cart) ? cart : [];
+        const saved = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        if (!Array.isArray(saved)) return [];
+
+        return saved.filter(item =>
+            item &&
+            typeof item.name === "string" &&
+            item.name.trim() !== "" &&
+            Number.isFinite(Number(item.price)) &&
+            Number(item.price) >= 0 &&
+            Number.isInteger(Number(item.quantity)) &&
+            Number(item.quantity) > 0
+        ).map(item => ({
+            name: item.name.trim(),
+            price: Number(item.price),
+            quantity: Number(item.quantity)
+        }));
     } catch (error) {
         return [];
     }
 }
 
-// Check active lock
-function isOrderLocked() {
-    const lockTime = Number(
-        localStorage.getItem(ORDER_LOCK_KEY)
-    );
+function getActiveLockRemaining() {
+    try {
+        const startedAt = Number(localStorage.getItem(ORDER_LOCK_KEY));
+        if (!Number.isFinite(startedAt) || startedAt <= 0) {
+            localStorage.removeItem(ORDER_LOCK_KEY);
+            return 0;
+        }
 
-    if (!lockTime || !Number.isFinite(lockTime)) {
-        localStorage.removeItem(ORDER_LOCK_KEY);
-        return false;
-    }
-
-    const remainingTime =
-        ORDER_LOCK_DURATION - (Date.now() - lockTime);
-
-    if (remainingTime <= 0) {
-        localStorage.removeItem(ORDER_LOCK_KEY);
-        return false;
-    }
-
-    return true;
-}
-
-// Page elements
-const itemsContainer =
-    document.getElementById("checkout-items");
-
-const countElement =
-    document.getElementById("checkout-count");
-
-const totalElement =
-    document.getElementById("checkout-total");
-
-const orderButton =
-    document.querySelector(".place-order");
-
-const checkoutForm =
-    document.getElementById("checkout-form");
-
-// Unlock button automatically
-function unlockOrderButton() {
-
-    orderSubmitting = false;
-
-    localStorage.removeItem(ORDER_LOCK_KEY);
-
-    if (unlockTimer) {
-        clearTimeout(unlockTimer);
-        unlockTimer = null;
-    }
-
-    if (getCart().length > 0) {
-        orderButton.disabled = false;
-        orderButton.textContent =
-            "Place Order via WhatsApp";
+        const remaining = ORDER_LOCK_DURATION - (Date.now() - startedAt);
+        if (remaining <= 0) {
+            localStorage.removeItem(ORDER_LOCK_KEY);
+            return 0;
+        }
+        return remaining;
+    } catch (error) {
+        return 0;
     }
 }
 
-// Restore lock and schedule automatic unlock
-function restoreOrderLock() {
+function setOrderLocked(remaining) {
+    orderSubmitting = true;
+    orderButton.disabled = true;
+    orderButton.textContent = "Please Wait Before Retrying";
+    statusMessage.textContent = "Please wait before submitting another order from this browser.";
 
-    const lockTime = Number(
-        localStorage.getItem(ORDER_LOCK_KEY)
-    );
+    if (unlockTimer) clearTimeout(unlockTimer);
+    unlockTimer = setTimeout(() => {
+        orderSubmitting = false;
+        try { localStorage.removeItem(ORDER_LOCK_KEY); } catch (error) {}
+        if (checkoutCount > 0) {
+            orderButton.disabled = false;
+            orderButton.textContent = "Place Order via WhatsApp";
+            statusMessage.textContent = "You can submit your order again if needed.";
+        }
+    }, remaining);
+}
 
-    if (!lockTime) return;
+function renderCheckout() {
+    const cart = getValidCart();
+    itemsContainer.replaceChildren();
+    checkoutCount = 0;
+    checkoutTotal = 0;
 
-    const remainingTime =
-        ORDER_LOCK_DURATION - (Date.now() - lockTime);
-
-    if (remainingTime <= 0) {
-        unlockOrderButton();
+    if (cart.length === 0) {
+        const empty = document.createElement("p");
+        empty.textContent = "Your cart is empty. Please return to the shop and add products first.";
+        itemsContainer.appendChild(empty);
+        countElement.textContent = "0";
+        totalElement.textContent = "0";
+        orderButton.disabled = true;
+        orderButton.textContent = "Your Cart Is Empty";
+        statusMessage.textContent = "Visit the Boutique or Cosmetics page to add products.";
         return;
     }
 
-    orderSubmitting = true;
-    orderButton.disabled = true;
+    for (const item of cart) {
+        const lineTotal = item.price * item.quantity;
+        if (!Number.isFinite(lineTotal)) continue;
 
-    orderButton.textContent =
-        "Please Wait Before Retrying";
+        checkoutCount += item.quantity;
+        checkoutTotal += lineTotal;
 
-    unlockTimer = setTimeout(
-        unlockOrderButton,
-        remainingTime
-    );
-}
+        const line = document.createElement("p");
+        const productName = document.createElement("span");
+        const productPrice = document.createElement("strong");
 
-// Display cart
-function displayCheckoutCart() {
+        productName.textContent = item.name + " × " + item.quantity;
+        productPrice.textContent = "Rs. " + lineTotal.toLocaleString("en-PK");
 
-    const cart = getCart();
-
-    let totalItems = 0;
-    let totalAmount = 0;
-
-    itemsContainer.innerHTML = "";
-
-    cart.forEach(item => {
-
-        const quantity = Number(item.quantity);
-        const price = Number(item.price);
-
-        if (
-            typeof item.name !== "string" ||
-            !Number.isFinite(quantity) ||
-            !Number.isFinite(price) ||
-            quantity <= 0 ||
-            price < 0
-        ) {
-            return;
-        }
-
-        totalItems += quantity;
-        totalAmount += price * quantity;
-
-        const product = document.createElement("p");
-
-        product.textContent =
-            item.name + " x " + quantity +
-            " — Rs. " + (price * quantity);
-
-        itemsContainer.appendChild(product);
-    });
-
-    countElement.textContent = totalItems;
-    totalElement.textContent = totalAmount;
-
-    if (totalItems === 0) {
-        itemsContainer.textContent =
-            "Your cart is empty. Please add products first.";
-
-        orderButton.disabled = true;
+        line.append(productName, productPrice);
+        itemsContainer.appendChild(line);
     }
+
+    countElement.textContent = checkoutCount.toLocaleString("en-PK");
+    totalElement.textContent = checkoutTotal.toLocaleString("en-PK");
+
+    if (checkoutCount === 0 || !Number.isFinite(checkoutTotal)) {
+        orderButton.disabled = true;
+        orderButton.textContent = "Cart Needs Attention";
+        statusMessage.textContent = "Please review your cart before continuing.";
+        return;
+    }
+
+    orderButton.disabled = false;
+    orderButton.textContent = "Place Order via WhatsApp";
+
+    const remaining = getActiveLockRemaining();
+    if (remaining > 0) setOrderLocked(remaining);
 }
 
-// Initialize checkout
-displayCheckoutCart();
-restoreOrderLock();
-
-// PLACE ORDER THROUGH WHATSAPP
 checkoutForm.addEventListener("submit", function(event) {
-
     event.preventDefault();
 
-    if (orderSubmitting || isOrderLocked()) {
-        alert("Please wait before trying again.");
+    if (orderSubmitting || getActiveLockRemaining() > 0) {
+        statusMessage.textContent = "Please wait before trying again.";
         return;
     }
 
-    if (!checkoutForm.reportValidity()) {
+    if (!checkoutForm.reportValidity()) return;
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const city = document.getElementById("customer-city").value.trim();
+    const address = document.getElementById("customer-address").value.trim();
+    const notes = document.getElementById("customer-notes").value.trim();
+
+    if (!name || !city || !address) {
+        statusMessage.textContent = "Please complete all required delivery details.";
         return;
     }
 
-    const currentCart = getCart();
-
-    if (currentCart.length === 0) {
-        alert("Your cart is empty!");
+    if (!/^03[0-9]{9}$/.test(phone)) {
+        statusMessage.textContent = "Please enter a valid 11-digit Pakistani mobile number, for example 03XXXXXXXXX.";
         return;
     }
 
-    const name =
-        document.getElementById("customer-name").value.trim();
+    const cart = getValidCart();
+    if (cart.length === 0 || checkoutCount === 0) {
+        statusMessage.textContent = "Your cart is empty. Please add products before placing an order.";
+        orderButton.disabled = true;
+        return;
+    }
 
-    const phone =
-        document.getElementById("customer-phone").value.trim();
+    let verifiedTotal = 0;
+    let verifiedCount = 0;
+    const lines = [];
 
-    const city =
-        document.getElementById("customer-city").value.trim();
-
-    const address =
-        document.getElementById("customer-address").value.trim();
-
-    const notes =
-        document.getElementById("customer-notes").value.trim();
-
-    let orderTotal = 0;
-    let orderCount = 0;
-    let productDetails = "";
-
-    for (const item of currentCart) {
-
-        const quantity = Number(item.quantity);
-        const price = Number(item.price);
-
-        if (
-            typeof item.name !== "string" ||
-            !Number.isFinite(quantity) ||
-            !Number.isFinite(price) ||
-            quantity <= 0 ||
-            price < 0
-        ) {
-            alert("Invalid cart product. Please check your cart.");
+    for (const item of cart) {
+        const lineTotal = item.price * item.quantity;
+        if (!Number.isFinite(lineTotal)) {
+            statusMessage.textContent = "A product total is invalid. Please review your cart.";
             return;
         }
-
-        orderCount += quantity;
-        orderTotal += price * quantity;
-
-        productDetails +=
-            "\n• " + item.name +
-            " x " + quantity +
-            " = Rs. " + (price * quantity);
+        verifiedTotal += lineTotal;
+        verifiedCount += item.quantity;
+        lines.push("• " + item.name + " × " + item.quantity + " = Rs. " + lineTotal.toLocaleString("en-PK"));
     }
 
-    if (orderCount === 0) {
-        alert("Your cart has no valid products!");
+    if (verifiedCount <= 0 || !Number.isFinite(verifiedTotal)) {
+        statusMessage.textContent = "Your cart could not be verified. Please review it and try again.";
         return;
     }
 
-    const message =
-        "*NEW ORDER - DUA BOUTIQUE*" +
-        "\n\nCUSTOMER DETAILS" +
-        "\nName: " + name +
-        "\nPhone: " + phone +
-        "\nCity: " + city +
-        "\nAddress: " + address +
-        "\n\nORDER DETAILS" +
-        productDetails +
-        "\n\nTotal Items: " + orderCount +
-        "\nTotal Amount: Rs. " + orderTotal +
-        "\nPayment: Cash on Delivery" +
-        "\n\nOrder Notes: " + (notes || "None") +
-        "\n\nThank you for shopping with Dua Boutique!";
+    const message = [
+        "*NEW ORDER - DUA BOUTIQUE*",
+        "",
+        "*CUSTOMER DETAILS*",
+        "Name: " + name,
+        "Phone: " + phone,
+        "City: " + city,
+        "Address: " + address,
+        "",
+        "*ORDER DETAILS*",
+        ...lines,
+        "",
+        "Total Items: " + verifiedCount,
+        "Total Amount: Rs. " + verifiedTotal.toLocaleString("en-PK"),
+        "Payment: Cash on Delivery",
+        "Order Notes: " + (notes || "None"),
+        "",
+        "Thank you for shopping with Dua Boutique!"
+    ].join("\n");
 
-    const whatsappURL =
-        "https://wa.me/" + WHATSAPP_NUMBER +
-        "?text=" + encodeURIComponent(message);
+    const whatsappURL = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
 
-    // Open WhatsApp before activating lock
-    const whatsappWindow =
-        window.open(whatsappURL, "_blank");
-
-    if (!whatsappWindow) {
-        alert("Please allow pop-ups to open WhatsApp.");
-        return;
+    try {
+        localStorage.setItem(ORDER_LOCK_KEY, Date.now().toString());
+    } catch (error) {
+        // The in-memory lock still prevents an immediate repeat submission.
     }
 
-    // Activate persistent lock
-    orderSubmitting = true;
-
-    localStorage.setItem(
-        ORDER_LOCK_KEY,
-        Date.now().toString()
-    );
-
-    orderButton.disabled = true;
-
-    orderButton.textContent =
-        "Please Wait Before Retrying";
-
-    // Schedule automatic unlock
-    if (unlockTimer) {
-        clearTimeout(unlockTimer);
-    }
-
-    unlockTimer = setTimeout(
-        unlockOrderButton,
-        ORDER_LOCK_DURATION
-    );
-
-    // CART IS NOT CLEARED
-    // OWNER CONFIRMATION IS REQUIRED
+    setOrderLocked(ORDER_LOCK_DURATION);
+    window.location.assign(whatsappURL);
 });
 
-// CART REMAINS SAVED UNTIL OWNER CONFIRMS THE ORDER
-
-
+renderCheckout();
 </script>
-
-
 </body>
 </html>
