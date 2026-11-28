@@ -375,3 +375,16 @@ body *,body *::before,body *::after{
  padding-left:0;
  padding-right:0;
 }
+
+
+/* HANDMADE SKINCARE ENQUIRIES */
+.care-product-list article{grid-template-columns:42px minmax(0,1fr) auto;padding:27px 4px}
+.care-product-copy{min-width:0}
+.care-product-copy .handmade-label{display:inline-block;margin:0 0 9px;color:#986174;font-size:.58rem;font-weight:800;letter-spacing:.16em}
+.care-product-list article>a{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid #c9aab5;background:#fffaf7;color:#654453;text-decoration:none;font-size:.67rem;letter-spacing:.045em;white-space:nowrap;transition:background .2s ease,color .2s ease}
+.care-product-list article>a:hover{background:#654453;color:#fff}
+@media(max-width:760px){
+ .care-product-list article{grid-template-columns:28px minmax(0,1fr);align-items:start;padding:22px 2px}
+ .care-product-list article>a{grid-column:2;justify-self:start;white-space:normal;margin-top:3px}
+ .care-product-copy h3{font-size:1.4rem}
+}
