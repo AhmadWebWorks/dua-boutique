@@ -546,3 +546,400 @@ footer {
     }
 
 }
+
+
+/* =========================================
+   DUA BOUTIQUE — PREMIUM EXPERIENCE LAYER
+   Shared visual refinement, responsive polish
+========================================= */
+
+:root {
+    color-scheme: light;
+    --dua-ink: #35251f;
+    --dua-muted: #75635c;
+    --dua-plum: #71364f;
+    --dua-plum-dark: #54263c;
+    --dua-rose: #ead2d9;
+    --dua-blush: #f8edf0;
+    --dua-cream: #fffaf6;
+    --dua-white: #ffffff;
+    --dua-line: #eadfd9;
+    --dua-shadow: 0 14px 38px rgba(53, 37, 31, 0.08);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--dua-ink);
+    background:
+        radial-gradient(ellipse at 8% 0%, rgba(234, 210, 217, 0.28), transparent 34rem),
+        var(--dua-cream);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    position: relative;
+    padding: 30px 18px 26px;
+    background: linear-gradient(135deg, #f7e9e5 0%, #f8edf0 55%, #fff8f3 100%);
+    border-bottom: 1px solid rgba(113, 54, 79, 0.09);
+}
+
+header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.35rem, 6vw, 3.35rem);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    line-height: 1.1;
+    color: var(--dua-plum-dark);
+}
+
+header p {
+    margin-top: 7px;
+    color: #5f4548;
+    font-size: 0.98rem;
+    letter-spacing: 0.035em;
+}
+
+header span {
+    display: inline-block;
+    margin-top: 5px;
+    color: var(--dua-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 13px 16px;
+    gap: 8px;
+    background: rgba(53, 37, 31, 0.97);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 7px 22px rgba(35, 20, 20, 0.12);
+    backdrop-filter: blur(12px);
+}
+
+nav a {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    transition: background 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #fff;
+    background: rgba(255,255,255,0.14);
+    transform: translateY(-1px);
+}
+
+main {
+    width: min(1160px, 100%);
+    padding: clamp(18px, 3vw, 38px) clamp(14px, 2.5vw, 26px);
+}
+
+section {
+    margin-bottom: clamp(22px, 3vw, 36px);
+}
+
+section h2 {
+    color: var(--dua-ink);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+}
+
+.eyebrow {
+    color: var(--dua-plum);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    font-weight: 800;
+}
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 8vw, 88px) clamp(20px, 5vw, 56px);
+    border: 1px solid #ead9d8;
+    border-radius: 22px;
+    background:
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,0.78), transparent 18rem),
+        linear-gradient(130deg, #f4e3df 0%, #f8edf0 58%, #fff9f4 100%);
+    box-shadow: var(--dua-shadow);
+}
+
+.hero h2 {
+    max-width: 780px;
+    margin-inline: auto;
+    color: var(--dua-plum-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2rem, 5.5vw, 3.45rem);
+    line-height: 1.12;
+}
+
+.hero p {
+    max-width: 650px;
+    margin-inline: auto;
+    color: #695550;
+}
+
+.btn,
+.product-card button {
+    min-height: 46px;
+    padding: 12px 23px;
+    border: 1px solid var(--dua-plum);
+    border-radius: 999px;
+    background: var(--dua-plum);
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    box-shadow: 0 6px 15px rgba(113, 54, 79, 0.15);
+    transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.btn:hover,
+.product-card button:hover {
+    background: var(--dua-plum-dark);
+    box-shadow: 0 9px 20px rgba(84, 38, 60, 0.2);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border-color: #c8a8ae;
+    background: rgba(255,255,255,0.72);
+    color: var(--dua-plum-dark);
+    box-shadow: none;
+}
+
+.btn-outline:hover {
+    background: #fff;
+    color: var(--dua-plum-dark);
+}
+
+.category-container,
+.benefit-grid,
+.service-grid,
+.visit-grid,
+.product-grid {
+    gap: clamp(14px, 2vw, 22px);
+}
+
+.category-card,
+.benefit-card,
+.service-card,
+.visit-card,
+.product-card,
+.cart-summary,
+.checkout-container {
+    border: 1px solid var(--dua-line);
+    border-radius: 18px;
+    background: rgba(255,255,255,0.94);
+    box-shadow: 0 8px 26px rgba(53, 37, 31, 0.055);
+    transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.category-card:hover,
+.benefit-card:hover,
+.service-card:hover,
+.visit-card:hover,
+.product-card:hover {
+    border-color: #d9bac4;
+    box-shadow: var(--dua-shadow);
+    transform: translateY(-4px);
+}
+
+.category-card h3,
+.benefit-card h3,
+.service-card h3,
+.visit-card h3,
+.product-card h3 {
+    color: var(--dua-plum-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+}
+
+.home-icon,
+.benefit-card > span,
+.service-card > span,
+.visit-card > span {
+    display: inline-grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin-bottom: 13px;
+    border-radius: 50%;
+    background: var(--dua-blush);
+}
+
+.product-grid {
+    align-items: stretch;
+}
+
+.product-card {
+    padding: 14px;
+    text-align: left;
+}
+
+.product-card img {
+    display: block;
+    width: 100%;
+    height: clamp(190px, 24vw, 270px);
+    object-fit: cover;
+    border-radius: 13px;
+    background: var(--dua-blush);
+}
+
+.product-card h3 {
+    margin: 13px 3px 5px;
+    font-size: 1.12rem;
+}
+
+.product-card p {
+    margin-inline: 3px;
+    color: var(--dua-muted);
+}
+
+.product-card button {
+    width: 100%;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+.cart-product {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 0;
+    padding: 17px;
+    border: 1px solid var(--dua-line);
+    border-radius: 15px;
+    background: #fff;
+}
+
+.cart-summary {
+    max-width: 520px;
+    margin: 24px auto 0;
+    padding: 24px;
+    text-align: left;
+}
+
+.cart-summary h3 {
+    margin-bottom: 12px;
+    color: var(--dua-plum-dark);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+}
+
+.cart-summary a {
+    border-radius: 999px;
+}
+
+.whatsapp-btn {
+    border-color: #276749;
+    background: #276749;
+}
+
+.whatsapp-btn:hover {
+    background: #1f553c;
+}
+
+footer {
+    margin-top: 35px;
+    padding: 30px 18px;
+    background: #35251f;
+    color: #fff;
+}
+
+.developer-credit {
+    color: #e9cbd5;
+}
+
+a {
+    text-underline-offset: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid #b77b91;
+    outline-offset: 3px;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 760px) {
+    nav {
+        position: relative;
+        gap: 5px;
+    }
+
+    nav a {
+        padding: 8px 10px;
+    }
+
+    .hero {
+        border-radius: 17px;
+    }
+
+    .cart-product {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 520px) {
+    header {
+        padding: 25px 14px 21px;
+    }
+
+    nav {
+        padding: 10px 8px;
+        gap: 3px;
+    }
+
+    nav a {
+        padding: 7px 9px;
+        font-size: 0.78rem;
+    }
+
+    .hero {
+        padding: 48px 17px;
+    }
+
+    .category-card,
+    .benefit-card,
+    .service-card,
+    .visit-card {
+        border-radius: 15px;
+    }
+
+    .cart-summary {
+        padding: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
