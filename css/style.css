@@ -355,3 +355,23 @@
  .main-nav{padding:9px 0}
  .main-nav a{font-size:.62rem;letter-spacing:0;padding:9px 0}
 }
+
+
+/* GLOBAL EDGE RESET — remove browser default body gutter */
+html,body{
+ margin:0;
+ width:100%;
+}
+body{
+ box-sizing:border-box;
+}
+body *,body *::before,body *::after{
+ box-sizing:border-box;
+}
+.main-nav{
+ width:100%;
+ margin-left:0;
+ margin-right:0;
+ padding-left:0;
+ padding-right:0;
+}
