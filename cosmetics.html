@@ -1,160 +1,92 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Beauty & Skincare | Dua Boutique Mailsi</title>
-
-    <meta name="description" content="Explore handmade beauty and skincare products at Dua Boutique Mailsi. Enquire about hand and feet creams and face night cream.">
-
-    <link rel="stylesheet" href="css/style.css">
+    <title>Beauty & Care | Dua Boutique Mailsi</title>
+    <meta name="description" content="Explore beauty and skincare at Dua Boutique in Mailsi, and enquire about hand and feet cream, face night cream and parlour services.">
+    <meta name="theme-color" content="#f8f2ed">
+    <link rel="stylesheet" href="css/style.css?v=20261128-collection">
 </head>
-
 <body>
-
-<header>
-    <h1>DUA</h1>
-    <p>Boutique & Beauty Parlour</p>
-    <span>Mailsi, Pakistan</span>
+<header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="Dua Boutique home">
+        <span class="brand-name">DUA</span>
+        <span class="brand-subtitle">BOUTIQUE <i>&</i> BEAUTY</span>
+    </a>
+    <span class="header-location">MAILSI · PAKISTAN</span>
 </header>
-
-<nav>
+<nav class="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="boutique.html">Boutique</a>
-    <a href="cosmetics.html">Cosmetics</a>
-    <a href="cart.html">Cart 🛒</a>
+    <a class="active" href="cosmetics.html" aria-current="page">Beauty & Care</a>
+    <a href="cart.html">Cart <span aria-hidden="true">↗</span></a>
     <a href="contact.html">Contact</a>
 </nav>
 
-<main>
-
-    <section class="hero">
-        <p class="eyebrow">YOUR BEAUTY, YOUR CARE</p>
-
-        <h2>Beauty & Skincare Collection</h2>
-
-        <p>
-            Discover our handmade skincare collection
-            and explore beauty essentials.
-        </p>
-
-        <a class="btn"
-           href="https://wa.me/923704513823?text=Hello%21%20I%27d%20like%20to%20know%20about%20your%20skincare%20products."
-           target="_blank"
-           rel="noopener">
-            Enquire on WhatsApp
-        </a>
-    </section>
-
-    <section class="categories">
-
-        <h2>Our Skincare Collection</h2>
-
-        <p class="section-intro">
-            Explore our handmade beauty products.
-            Contact us for ingredients, usage instructions
-            and availability.
-        </p>
-
-        <div class="category-container">
-
-            <article class="category-card">
-
-                <div class="home-icon">🧴</div>
-
-                <h3>Hand & Feet Cream</h3>
-
-                <p>
-                    Handmade skincare cream for hand and
-                    feet care. Ask us about ingredients
-                    and directions for use.
-                </p>
-
-                <a class="btn"
-                   href="https://wa.me/923704513823?text=Hello%21%20I%27m%20interested%20in%20your%20hand%20and%20feet%20cream."
-                   target="_blank"
-                   rel="noopener">
-                    Ask About Product
-                </a>
-
-            </article>
-
-            <article class="category-card">
-
-                <div class="home-icon">🌙</div>
-
-                <h3>Face Night Cream</h3>
-
-                <p>
-                    Handmade facial skincare cream.
-                    Contact us for product details,
-                    ingredients and usage instructions.
-                </p>
-
-                <a class="btn"
-                   href="https://wa.me/923704513823?text=Hello%21%20I%27m%20interested%20in%20your%20face%20night%20cream."
-                   target="_blank"
-                   rel="noopener">
-                    Ask About Product
-                </a>
-
-            </article>
-
+<main class="editorial-page">
+    <section class="collection-hero beauty-hero">
+        <div class="collection-hero-copy">
+            <p class="eyebrow">THE BEAUTY EDIT · 02</p>
+            <h1>A softer kind<br>of <em>everyday care.</em></h1>
+            <p>Explore beauty essentials, skincare enquiries and parlour services at Dua Boutique & Beauty Parlour.</p>
+            <a class="editorial-button" href="#available-collection">Explore beauty & care <span aria-hidden="true">↘</span></a>
+            <p class="sample-note">Demo presentation · Sample photography, not actual stock</p>
         </div>
-
+        <div class="collection-hero-image">
+            <img src="https://images.pexels.com/photos/34939702/pexels-photo-34939702.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Minimal skincare serum and balm product display">
+            <span class="image-caption">BEAUTY & CARE · VISUAL INSPIRATION</span>
+        </div>
     </section>
 
-    <section>
+    <section class="collection-intro">
+        <p class="eyebrow">A LITTLE TIME FOR YOU</p>
+        <h2>Care for your own kind of glow.</h2>
+        <p>Ask us about product details, ingredients, usage guidance and current availability before purchasing.</p>
+    </section>
 
-        <h2>Available Products</h2>
+    <section class="beauty-visual-grid" aria-label="Beauty and skincare inspiration">
+        <article><img src="https://images.pexels.com/photos/6815656/pexels-photo-6815656.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Skincare and beauty products arranged together" loading="lazy"><span>01 · BEAUTY INSPIRATION</span><h3>Everyday beauty essentials</h3></article>
+        <article><img src="https://images.pexels.com/photos/34939748/pexels-photo-34939748.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Neutral skincare products in a minimalist flat lay" loading="lazy"><span>02 · SELF-CARE INSPIRATION</span><h3>Make space for self-care</h3></article>
+    </section>
 
-        <p class="section-intro">
-            Browse currently listed products below.
-        </p>
+    <section class="care-categories">
+        <div class="section-heading">
+            <div><p class="eyebrow">ASK ABOUT OUR PRODUCTS</p><h2>Skincare enquiries</h2></div>
+            <p>Contact us for confirmed details, ingredients, instructions and availability.</p>
+        </div>
+        <div class="care-product-list">
+            <article><span>01</span><div><h3>Hand & feet cream</h3><p>Ask about product details, ingredients and directions for use.</p></div><a href="https://wa.me/923704513823?text=Hello%20Dua%20Boutique%21%20I%27d%20like%20details%20about%20the%20hand%20and%20feet%20cream." target="_blank" rel="noopener">Enquire ↗</a></article>
+            <article><span>02</span><div><h3>Face night cream</h3><p>Ask about product details, ingredients and directions for use.</p></div><a href="https://wa.me/923704513823?text=Hello%20Dua%20Boutique%21%20I%27d%20like%20details%20about%20the%20face%20night%20cream." target="_blank" rel="noopener">Enquire ↗</a></article>
+        </div>
+    </section>
 
+    <section class="product-showcase" id="available-collection">
+        <div class="section-heading">
+            <div><p class="eyebrow">THE CURRENT EDIT</p><h2>Available collection</h2></div>
+            <p>Confirmed product listings will appear here once product photos, details and prices are ready.</p>
+        </div>
         <div id="product-list" class="product-grid"></div>
-
     </section>
 
-    <section class="home-visit">
-
-        <h2>Need More Information?</h2>
-
-        <p>
-            Contact Dua Boutique for product details,
-            ingredients and availability.
-        </p>
-
-        <a class="btn whatsapp-btn"
-           href="https://wa.me/923704513823?text=Hello%21%20I%20have%20a%20skincare%20question."
-           target="_blank"
-           rel="noopener">
-            Chat on WhatsApp
-        </a>
-
+    <section class="collection-cta">
+        <div><p class="eyebrow">YOUR BEAUTY APPOINTMENT</p><h2>A little time<br><em>just for you.</em></h2></div>
+        <a class="editorial-button light-button" href="https://wa.me/923704513823?text=Hello%20Dua%20Boutique%21%20I%27d%20like%20to%20ask%20about%20beauty%20parlour%20services." target="_blank" rel="noopener">Ask about parlour services <span aria-hidden="true">↗</span></a>
     </section>
-
 </main>
 
-<footer>
-    <p>© 2026 Dua Boutique and Beauty Parlour Mailsi</p>
-
-    <p class="developer-credit">
-        Website Designed & Developed by
-        <strong>Ahmad WebWorks</strong>
-        <span>Web Developer | Creative Web Solutions</span>
-    </p>
+<footer class="editorial-footer">
+    <div class="footer-main">
+        <a class="footer-brand" href="index.html">DUA<span>BOUTIQUE & BEAUTY</span></a>
+        <p>Style, beauty and a little time for yourself.<br>Mailsi, Pakistan</p>
+        <div class="footer-links"><a href="boutique.html">Boutique</a><a href="cosmetics.html">Beauty & Care</a><a href="contact.html">Contact</a></div>
+    </div>
+    <p class="photo-credit">Demo photography: <a href="https://www.pexels.com/photo/minimalist-skincare-product-display-with-serum-and-balm-34939702/" target="_blank" rel="noopener">Daniel & Hannah Snipes</a> and <a href="https://www.pexels.com/photo/beauty-products-for-skincare-6815656/" target="_blank" rel="noopener">Taffy Buoniconti</a> · Pexels free-use photos. Images are illustrative, not actual product listings.</p>
+    <div class="footer-bottom"><span>© 2026 Dua Boutique & Beauty Parlour</span><span>Website by Ahmad WebWorks</span></div>
 </footer>
-
 <script src="js/products.js"></script>
 <script src="js/cart.js"></script>
 <script src="js/display-products.js"></script>
-
-<script>
-    displayProducts("cosmetics");
-</script>
-
+<script>displayProducts("cosmetics");</script>
 </body>
 </html>
