@@ -5,25 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Review your selected Dua Boutique products and continue to secure WhatsApp checkout.">
     <title>Shopping Cart | Dua Boutique</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261128-cart-fix">
 </head>
 <body>
 
-<header>
-    <h1>DUA</h1>
-    <p>Boutique & Beauty Parlour</p>
-    <span>Mailsi, Pakistan</span>
+<header class="site-header">
+    <a class="brand-mark" href="index.html" aria-label="Dua Boutique home">
+        <span class="brand-name">DUA</span>
+        <span class="brand-subtitle">BOUTIQUE <i>&</i> BEAUTY</span>
+    </a>
+    <span class="header-location">MAILSI · PAKISTAN</span>
 </header>
-
-<nav>
+<nav class="main-nav" aria-label="Main navigation">
     <a href="index.html">Home</a>
     <a href="boutique.html">Boutique</a>
-    <a href="cosmetics.html">Cosmetics</a>
-    <a href="cart.html" aria-current="page">Cart 🛒</a>
+    <a href="cosmetics.html">Beauty & Care</a>
+    <a class="active" href="cart.html" aria-current="page">Cart <span aria-hidden="true">↗</span></a>
     <a href="contact.html">Contact</a>
 </nav>
 
-<main>
+<main class="editorial-page cart-page">
     <section class="hero">
         <p class="eyebrow">YOUR SELECTION</p>
         <h2>Your Shopping Cart</h2>
@@ -43,20 +44,20 @@
 
             <div class="hero-actions">
                 <a href="boutique.html" class="btn btn-outline">Continue Shopping</a>
-                <a href="cart.html" id="checkout-link" class="btn place-order is-disabled" aria-disabled="true" tabindex="-1">Proceed to Checkout →</a>
+                <a href="checkout.html" id="checkout-link" class="editorial-button place-order is-disabled" aria-disabled="true" tabindex="-1">Proceed to Checkout <span aria-hidden="true">↗</span></a>
             </div>
             <p class="section-intro">Cash on Delivery · Order confirmation is completed through WhatsApp.</p>
         </div>
     </section>
 </main>
 
-<footer>
-    <p>© 2026 Dua Boutique and Beauty Parlour Mailsi</p>
-    <p class="developer-credit">
-        Website Designed & Developed by
-        <strong>Ahmad WebWorks</strong>
-        <span>Web Developer | Creative Web Solutions</span>
-    </p>
+<footer class="editorial-footer">
+    <div class="footer-main">
+        <a class="footer-brand" href="index.html">DUA<span>BOUTIQUE & BEAUTY</span></a>
+        <p>Style, beauty and a little time for yourself.<br>Mailsi, Pakistan</p>
+        <div class="footer-links"><a href="boutique.html">Boutique</a><a href="cosmetics.html">Beauty & Care</a><a href="contact.html">Contact</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Dua Boutique & Beauty Parlour</span><span>Website by Ahmad WebWorks</span></div>
 </footer>
 
 <script src="js/cart.js"></script>
