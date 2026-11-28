@@ -7,7 +7,7 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#71364f">
     <title>Checkout | Dua Boutique</title>
-    <link rel="stylesheet" href="css/style.css?v=20261128-edge-reset">
+    <link rel="stylesheet" href="css/style.css?v=20261128-checkout-empty-state">
     <style>
         .checkout-container {
             max-width: 650px;
@@ -84,6 +84,11 @@
             opacity: .55;
             cursor: not-allowed;
         }
+        .checkout-empty-state{display:grid;gap:10px;padding:22px;border:1px solid #eadbd4;background:#fbf7f3;color:#665954}
+        .checkout-empty-state strong{color:#443337;font:500 1.35rem Georgia,serif}
+        .checkout-empty-state p{margin:0;font-size:.88rem;line-height:1.75}
+        .checkout-empty-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:4px}
+        .checkout-empty-links a{color:#654453;font-size:.76rem;font-weight:700;letter-spacing:.04em;text-decoration:none;border-bottom:1px solid #c9aab5;padding-bottom:4px}
     </style>
 </head>
 <body class="checkout-page">
@@ -152,7 +157,7 @@
             <button type="submit" class="btn place-order" id="place-order">
                 Place Order via WhatsApp
             </button>
-            <p class="checkout-notice">When you continue, the customer and delivery details above will be shared with Dua Boutique through WhatsApp.</p>
+            <p class="checkout-notice">Your customer and delivery details are shared with Dua Boutique only when you choose to continue to WhatsApp.</p>
         </form>
     </section>
 </main>
@@ -251,14 +256,28 @@ function renderCheckout() {
     checkoutTotal = 0;
 
     if (cart.length === 0) {
-        const empty = document.createElement("p");
-        empty.textContent = "Your cart is empty. Please return to the shop and add products first.";
-        itemsContainer.appendChild(empty);
+        const emptyState = document.createElement("div");
+        emptyState.className = "checkout-empty-state";
+        const title = document.createElement("strong");
+        title.textContent = "Your bag is waiting for something lovely.";
+        const copy = document.createElement("p");
+        copy.textContent = "Explore our collections and add your favourites. When you’re ready, come back here to share your delivery details and send your order to Dua Boutique on WhatsApp.";
+        const links = document.createElement("div");
+        links.className = "checkout-empty-links";
+        const boutiqueLink = document.createElement("a");
+        boutiqueLink.href = "boutique.html";
+        boutiqueLink.textContent = "EXPLORE BOUTIQUE";
+        const beautyLink = document.createElement("a");
+        beautyLink.href = "cosmetics.html";
+        beautyLink.textContent = "EXPLORE BEAUTY & CARE";
+        links.append(boutiqueLink, beautyLink);
+        emptyState.append(title, copy, links);
+        itemsContainer.appendChild(emptyState);
         countElement.textContent = "0";
         totalElement.textContent = "0";
         orderButton.disabled = true;
-        orderButton.textContent = "Your Cart Is Empty";
-        statusMessage.textContent = "Visit the Boutique or Cosmetics page to add products.";
+        orderButton.textContent = "Add an item to continue";
+        statusMessage.textContent = "Your delivery details are only shared with Dua Boutique when you choose to send an order through WhatsApp.";
         return;
     }
 
