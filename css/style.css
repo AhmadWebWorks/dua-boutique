@@ -125,3 +125,92 @@
  .footer-bottom{flex-direction:column}
 }
 @media(prefers-reduced-motion:reduce){.hero-image-wrap img,.collection-tile img{transition:none}}
+
+
+/* COLLECTION PAGE REFRESH — shared Dua editorial theme */
+.editorial-page{width:min(1320px,100%);margin:0 auto;padding:clamp(24px,4vw,56px) clamp(16px,4vw,54px) 30px}
+.editorial-page section{margin:0 0 clamp(52px,7vw,90px)}
+.editorial-page .eyebrow{margin:0 0 16px;color:#986174;font-size:.66rem;font-weight:800;letter-spacing:.2em}
+.editorial-page h1,.editorial-page h2,.editorial-page h3{font-family:Georgia,'Times New Roman',serif;font-weight:500;color:#382b2e;letter-spacing:-.035em}
+.collection-hero{display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:clamp(28px,6vw,84px);min-height:520px}
+.collection-hero-copy{padding:25px 0 35px 2vw}
+.collection-hero h1{font-size:clamp(3.2rem,6.4vw,6.1rem);line-height:1.02;margin:0 0 24px}
+.collection-hero h1 em{color:#a36e7e;font-weight:400}
+.collection-hero-copy>p:not(.eyebrow):not(.sample-note){max-width:430px;color:#71625e;font-size:.96rem;line-height:1.9;margin-bottom:27px}
+.collection-hero-image{position:relative;height:clamp(420px,52vw,650px);min-height:420px;overflow:hidden;background:#eadfd8}
+.collection-hero-image img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.collection-intro{text-align:center!important;max-width:760px;margin-left:auto!important;margin-right:auto!important}
+.collection-intro h2,.editorial-page .section-heading h2{font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.1;margin:0 0 15px}
+.collection-intro>p:last-child{color:#786b66;font-size:.9rem;line-height:1.8}
+.inspiration-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-rows:1fr 1fr;gap:18px}
+.inspiration-card{position:relative;min-height:270px;overflow:hidden;background:#e8ddd7}
+.inspiration-tall{grid-row:span 2;min-height:580px}
+.inspiration-card>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.inspiration-card:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(28,19,22,.72))}
+.inspiration-card>div:not(.inspiration-placeholder){position:absolute;z-index:1;left:22px;right:22px;bottom:22px;color:white}
+.inspiration-card span,.beauty-visual-grid span{font-size:.61rem;letter-spacing:.15em}
+.inspiration-card h3,.beauty-visual-grid h3{margin:8px 0 0;color:white;font-size:clamp(1.5rem,2.8vw,2.4rem)}
+.inspiration-neutral{background:#e9ded8}
+.inspiration-neutral:after{display:none}
+.inspiration-placeholder{height:100%;min-height:270px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#634958;background:linear-gradient(145deg,#eee4df,#d9c5c2)}
+.inspiration-placeholder span{font-size:.62rem;letter-spacing:.2em}
+.inspiration-placeholder strong{margin:18px 0;font:500 clamp(2rem,4vw,3.3rem)/1.05 Georgia,serif}
+.inspiration-placeholder small{font-size:.72rem;color:#796a69}
+.inspiration-neutral>div:last-child{color:white}
+.category-links{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #e2d5cf;border-bottom:1px solid #e2d5cf}
+.category-links>div{display:flex;flex-direction:column;gap:10px;padding:23px 18px;border-right:1px solid #e2d5cf}
+.category-links>div:last-child{border-right:0}
+.category-links span,.care-product-list article>span{font-size:.67rem;color:#a06a7b;letter-spacing:.12em}
+.category-links strong{font:500 1.22rem Georgia,serif;color:#443337}
+.category-links small{font-size:.72rem;color:#82716b}
+.product-showcase{padding:clamp(26px,5vw,58px)!important;background:#f1e8e3}
+.editorial-page .section-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:28px}
+.editorial-page .section-heading>p{max-width:360px;margin:0 0 4px;color:#786b66;font-size:.85rem;line-height:1.8}
+.product-showcase #product-list{display:grid;grid-template-columns:1fr;gap:0}
+.product-showcase #product-list>.category-card{display:grid;grid-template-columns:65px 1fr auto;align-items:center;gap:18px;margin:0;padding:25px 0;background:transparent;border:0;border-top:1px solid #ddcec8;border-radius:0;box-shadow:none;text-align:left}
+.product-showcase #product-list .home-icon{display:grid;place-items:center;width:52px;height:52px;margin:0;border-radius:50%;background:#e5d5d3;font-size:1.35rem}
+.product-showcase #product-list h3{margin:0 0 6px;font-size:1.45rem}
+.product-showcase #product-list p{margin:0;color:#786b66;font-size:.82rem;line-height:1.6}
+.product-showcase #product-list a.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;background:#633b4c;color:#fff;text-decoration:none;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase}
+.collection-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(28px,5vw,60px)!important;background:#553747;color:#fff}
+.collection-cta h2{margin:0;color:#fff;font-size:clamp(2.3rem,4vw,3.8rem);line-height:1.05}
+.collection-cta h2 em{color:#e5bfc9}
+.collection-cta .eyebrow{color:#e8bdc9}
+.collection-cta .light-button{flex-shrink:0;background:#f7eee9;color:#523747}
+.beauty-hero .collection-hero-image img{object-position:center}
+.beauty-visual-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.beauty-visual-grid article{position:relative;min-height:420px;height:clamp(420px,45vw,570px);overflow:hidden;background:#e8ddd7}
+.beauty-visual-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.beauty-visual-grid article:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(28,19,22,.68))}
+.beauty-visual-grid span,.beauty-visual-grid h3{position:absolute;z-index:1;left:22px;right:22px;color:white}
+.beauty-visual-grid span{bottom:75px}
+.beauty-visual-grid h3{bottom:20px}
+.care-product-list{border-top:1px solid #e0d3cd}
+.care-product-list article{display:grid;grid-template-columns:50px 1fr auto;align-items:center;gap:18px;padding:24px 4px;border-bottom:1px solid #e0d3cd}
+.care-product-list h3{margin:0 0 7px;font-size:1.55rem}
+.care-product-list p{margin:0;color:#786b66;font-size:.83rem;line-height:1.6}
+.care-product-list a{color:#654453;text-decoration:none;border-bottom:1px solid #c9aab5;padding-bottom:5px;font-size:.78rem}
+@media(max-width:760px){
+ .collection-hero{grid-template-columns:1fr;gap:22px;min-height:0}
+ .collection-hero-copy{padding:10px 3px 0}
+ .collection-hero h1{font-size:clamp(3rem,12vw,4.6rem)}
+ .collection-hero-image{height:112vw;min-height:390px;max-height:560px}
+ .inspiration-grid{grid-template-columns:1fr;grid-template-rows:auto}
+ .inspiration-tall{grid-row:auto;min-height:480px;height:115vw}
+ .inspiration-card{min-height:340px}
+ .category-links{grid-template-columns:1fr 1fr}
+ .category-links>div:nth-child(2){border-right:0}
+ .category-links>div:nth-child(-n+2){border-bottom:1px solid #e2d5cf}
+ .editorial-page .section-heading{display:block}
+ .editorial-page .section-heading>p{margin-top:13px}
+ .collection-cta{display:block}
+ .collection-cta .editorial-button{margin-top:25px}
+ .beauty-visual-grid{grid-template-columns:1fr}
+ .beauty-visual-grid article{height:100vw;min-height:380px;max-height:520px}
+ .product-showcase{padding:24px 18px!important}
+ .product-showcase #product-list>.category-card{grid-template-columns:48px 1fr;gap:12px}
+ .product-showcase #product-list .home-icon{width:42px;height:42px}
+ .product-showcase #product-list a.btn{grid-column:2;justify-self:start}
+ .care-product-list article{grid-template-columns:30px 1fr;gap:12px}
+ .care-product-list article>a{grid-column:2;justify-self:start}
+}
