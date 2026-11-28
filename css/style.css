@@ -328,3 +328,30 @@
  }
  .product-showcase #product-list>.empty-collection-card a.btn{justify-self:start;margin-top:8px}
 }
+
+
+/* EDGE-TO-EDGE NAVIGATION — remove uneven side gutters */
+.main-nav{
+ width:100%;
+ box-sizing:border-box;
+ margin:0;
+ padding:12px 0;
+ display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ gap:0;
+ justify-content:stretch;
+}
+.main-nav a{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ padding:9px 2px;
+ text-align:center;
+ white-space:nowrap;
+ letter-spacing:.055em;
+}
+@media(max-width:520px){
+ .main-nav{padding:9px 0}
+ .main-nav a{font-size:.62rem;letter-spacing:0;padding:9px 0}
+}
