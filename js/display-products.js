@@ -37,7 +37,7 @@ function displayProducts(category) {
 
         const message = document.createElement("div");
 
-        message.className = "category-card";
+        message.className = "category-card empty-collection-card";
 
         const icon = document.createElement("div");
         icon.className = "home-icon";
@@ -49,12 +49,12 @@ function displayProducts(category) {
         const description = document.createElement("p");
         description.textContent =
             "Our product collection is being updated. " +
-            "Please contact us on WhatsApp for current availability.";
+            "Message us for current designs, colours and prices.";
 
         const contact = document.createElement("a");
 
         contact.className = "btn";
-        contact.textContent = "Ask on WhatsApp";
+        contact.textContent = "Ask about availability";
 
         const messageText =
             category === "boutique"
